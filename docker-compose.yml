@@ -1,0 +1,17 @@
+version: "3.9" 
+
+services:
+  kali:
+    image: kalilinux/kali-rolling
+    container_name: kali-lab
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    command: >
+      bash -c "
+      apt update &&
+      apt install -y steghide binwalk exiftool &&
+      exec bash"
+
